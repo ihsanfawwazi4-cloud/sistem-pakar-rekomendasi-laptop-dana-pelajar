@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaptopAdvisor — Sistem Pakar Rekomendasi Laptop</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="badge-row">
+          <span class="badge badge-primary">Sistem Pakar</span>
+          <span class="badge badge-outline">Forward Chaining + Certainty Factor</span>
+        </div>
+        <h1>LaptopAdvisor</h1>
+        <p class="subtitle">
+          Sistem pakar berbasis aturan untuk merekomendasikan kategori dan spesifikasi laptop
+          terbaik sesuai anggaran, beban kerja, serta preferensi mobilitas Anda — lengkap dengan
+          penelusuran jejak penalaran (<em>Explanation Facility</em>).
+        </p>
+      </div>
+      <div class="hero-stats" id="kb-stats">
+        <div class="stat-box">
+          <span class="stat-num" id="stat-facts">-</span>
+          <span class="stat-label">Fakta Input</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="stat-rules">-</span>
+          <span class="stat-label">Aturan IF-THEN</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="stat-recs">-</span>
+          <span class="stat-label">Kategori Laptop</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout-grid">
+    <!-- Panel Input Konsultasi -->
+    <section class="card form-panel">
+      <div class="card-header">
+        <div>
+          <h2>1. Konsultasi Kriteria &amp; Keyakinan</h2>
+          <p class="muted">Pilih anggaran, aktivitas utama, dan preferensi beserta tingkat keyakinannya.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset</button>
+      </div>
+
+      <div class="presets-bar">
+        <span class="presets-label">Contoh Cepat:</span>
+        <button type="button" class="chip" data-preset="student">Mahasiswa Hemat</button>
+        <button type="button" class="chip" data-preset="developer">Developer / Coding</button>
+        <button type="button" class="chip" data-preset="creator">Kreator Konten 4K</button>
+        <button type="button" class="chip" data-preset="gamer">Gaming &amp; Esports</button>
+        <button type="button" class="chip" data-preset="mac">Mobilitas macOS</button>
+      </div>
+
+      <form id="consult-form">
+        <div class="group-block">
+          <h3>A. Anggaran Pembelian (Pilih Maksimal 1)</h3>
+          <div id="budget-container" class="fact-list"></div>
+        </div>
+
+        <div class="group-block">
+          <h3>B. Kebutuhan Aktivitas &amp; Beban Kerja</h3>
+          <div id="activity-container" class="fact-list"></div>
+        </div>
+
+        <div class="group-block">
+          <h3>C. Mobilitas &amp; Preferensi Teknis</h3>
+          <div id="preference-container" class="fact-list"></div>
+        </div>
+
+        <div id="form-error" class="alert alert-error hidden" role="alert"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="btn-submit">
+            Analisis &amp; Dapatkan Rekomendasi
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Panel Hasil & Explanation Facility -->
+    <section class="results-column">
+      <div class="card empty-state" id="empty-state">
+        <div class="empty-icon">💻</div>
+        <h2>Siap Menganalisis Kebutuhan Anda</h2>
+        <p class="muted">
+          Pilih minimal satu kriteria di sebelah kiri (atau gunakan tombol <strong>Contoh Cepat</strong>),
+          lalu tekan <strong>Analisis &amp; Dapatkan Rekomendasi</strong> untuk melihat peringkat laptop
+          beserta pembuktian aturan Forward Chaining dan perhitungan Certainty Factor.
+        </p>
+      </div>
+
+      <div id="results-container" class="hidden">
+        <!-- Ringkasan Inferensi -->
+        <div class="card summary-banner" id="summary-banner">
+          <div class="summary-top">
+            <div>
+              <span class="badge badge-success" id="status-badge">Berhasil</span>
+              <h2 id="summary-title">Hasil Rekomendasi</h2>
+              <p id="summary-message" class="muted"></p>
+            </div>
+            <div class="iter-pill">
+              <span id="iter-count">0</span> Iterasi
+            </div>
+          </div>
+        </div>
+
+        <!-- Daftar Rekomendasi -->
+        <div id="recommendations-list" class="stack"></div>
+
+        <!-- Penjelasan (Explanation Facility) -->
+        <div class="card explanation-card">
+          <h2>2. Explanation Facility (Jejak Penalaran)</h2>
+          <p class="muted">
+            Menampilkan fakta masukan, profil teknis antara yang terbentuk pada tahap awal,
+            serta seluruh aturan <code>IF-THEN</code> yang aktif selama proses Forward Chaining.
+          </p>
+
+          <div class="explain-section">
+            <h3>Fakta Masukan Terpenuhi</h3>
+            <div id="explain-inputs" class="pill-wrap"></div>
+          </div>
+
+          <div class="explain-section">
+            <h3>Profil Teknis Antara (Tahap 1)</h3>
+            <div id="explain-profiles" class="profile-grid"></div>
+          </div>
+
+          <div class="explain-section">
+            <h3>Jejak Aturan Aktif (Fired Rules)</h3>
+            <div class="table-wrap">
+              <table class="trace-table">
+                <thead>
+                  <tr>
+                    <th>ID Aturan</th>
+                    <th>Iterasi</th>
+                    <th>Premis Terpenuhi</th>
+                    <th>CF Premis</th>
+                    <th>CF Pakar</th>
+                    <th>CF Hasil</th>
+                    <th>Kesimpulan &amp; Alasan</th>
+                  </tr>
+                </thead>
+                <tbody id="fired-rules-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="explain-section hidden" id="suppressed-section">
+            <h3>Kategori Terdiskon / Tidak Direkomendasikan (Konflik Kriteria)</h3>
+            <div id="suppressed-list" class="stack-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      LaptopAdvisor — Sistem Pakar Forward Chaining + Certainty Factor (Python Standard Library).
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

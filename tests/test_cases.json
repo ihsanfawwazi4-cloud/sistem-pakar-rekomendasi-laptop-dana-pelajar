@@ -1,0 +1,92 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "name": "Mahasiswa Office Anggaran Ekonomis",
+      "facts": { "G01": 1.0, "G05": 1.0, "G11": 0.8 },
+      "expected_status": "success",
+      "expected_top_code": "R01",
+      "expected_min_cf": 0.70,
+      "notes": "G05 -> P01 (0.85), lalu G01 + P01 -> R01."
+    },
+    {
+      "id": "TC-02",
+      "name": "Pekerja Mobile Anggaran Menengah",
+      "facts": { "G02": 1.0, "G05": 0.8, "G11": 1.0, "G12": 1.0 },
+      "expected_status": "success",
+      "expected_top_code": "R02",
+      "expected_min_cf": 0.90,
+      "notes": "Kombinasi beberapa aturan menuju R02 (Ultrabook) meningkatkan CF gabungan."
+    },
+    {
+      "id": "TC-03",
+      "name": "Developer Coding & Upgradeable RAM",
+      "facts": { "G02": 1.0, "G06": 1.0, "G16": 0.8 },
+      "expected_status": "success",
+      "expected_top_code": "R03",
+      "expected_min_cf": 0.85,
+      "notes": "R-REC-06 dan R-REC-07 bergabung memperkuat R03."
+    },
+    {
+      "id": "TC-04",
+      "name": "Developer Mobile Preferensi macOS",
+      "facts": { "G03": 1.0, "G06": 0.8, "G11": 1.0, "G12": 1.0, "G17": 1.0 },
+      "expected_status": "success",
+      "expected_top_code": "R04",
+      "expected_min_cf": 0.90,
+      "notes": "G17 + P02 dan G03 + G17 + P05 memicu MacBook Apple Silicon (R04)."
+    },
+    {
+      "id": "TC-05",
+      "name": "Kreator Konten Video 4K & Desain",
+      "facts": { "G03": 1.0, "G08": 0.8, "G09": 1.0, "G14": 1.0 },
+      "expected_status": "success",
+      "expected_top_code": "R05",
+      "expected_min_cf": 0.90,
+      "notes": "Layar akurat warna (P04) + GPU diskrit (P03) + G09 memicu R05."
+    },
+    {
+      "id": "TC-06",
+      "name": "Gamer Esports Refresh Rate Tinggi",
+      "facts": { "G03": 1.0, "G10": 1.0, "G15": 1.0, "G13": 0.8 },
+      "expected_status": "success",
+      "expected_top_code": "R06",
+      "expected_min_cf": 0.90,
+      "notes": "G10 + P03 + G15 memicu R06 (Laptop Gaming & Esports) dengan CF sangat tinggi."
+    },
+    {
+      "id": "TC-07",
+      "name": "AI Engineer & Rendering 3D Flagship",
+      "facts": { "G04": 1.0, "G07": 1.0, "G09": 0.8, "G13": 1.0 },
+      "expected_status": "success",
+      "expected_top_code": "R07",
+      "expected_min_cf": 0.90,
+      "notes": "P06 (Workstation) + G04 memicu R07 sebagai rekomendasi puncak."
+    },
+    {
+      "id": "TC-08",
+      "name": "Konflik Anggaran Ekonomis vs Gaming AAA",
+      "facts": { "G01": 1.0, "G05": 0.8, "G10": 1.0 },
+      "expected_status": "success",
+      "expected_top_code": "R01",
+      "expected_min_cf": 0.50,
+      "notes": "Aturan penalti R-PEN-02 dan R-PEN-01 menekan R06/R07; R01 tetap paling realistis."
+    },
+    {
+      "id": "TC-09",
+      "name": "Input Kurang Lengkap (Hanya Preferensi Meja)",
+      "facts": { "G13": 1.0 },
+      "expected_status": "no_match",
+      "expected_top_code": null,
+      "expected_min_cf": 0.0,
+      "notes": "Aplikasi tidak crash dan memberi status no_match dengan pesan panduan."
+    },
+    {
+      "id": "TC-10",
+      "name": "Validasi Input Kosong / Kode Tidak Valid",
+      "facts": {},
+      "expected_error": true,
+      "notes": "Engine menolak input kosong dengan InputValidationError yang rapi."
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Proyek ini dibangun murni menggunakan Python Standard Library (Python 3.10+)
+# Tidak ada dependensi eksternal pihak ketiga yang wajib diinstal.

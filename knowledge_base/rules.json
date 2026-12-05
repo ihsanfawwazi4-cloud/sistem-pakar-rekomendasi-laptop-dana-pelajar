@@ -1,0 +1,708 @@
+{
+  "metadata": {
+    "domain": "Rekomendasi Pemilihan Laptop sesuai Kebutuhan dan Anggaran",
+    "version": "1.0.0",
+    "method": "Forward Chaining + Certainty Factor (CF)",
+    "references": [
+      "Shortliffe, E. H., & Buchanan, B. G. (1975). A model of inexact reasoning in medicine. Mathematical Biosciences.",
+      "Giarratano, J. C., & Riley, G. D. (2005). Expert Systems: Principles and Programming (4th ed.).",
+      "Panduan Spesifikasi Hardware Laptop Modern (Intel Core / AMD Ryzen / Apple Silicon, GPU NVIDIA RTX, Standar Warna sRGB/DCI-P3)."
+    ]
+  },
+  "certainty_levels": [
+    { "label": "Sangat Yakin", "value": 1.0 },
+    { "label": "Yakin", "value": 0.8 },
+    { "label": "Cukup Yakin", "value": 0.6 },
+    { "label": "Kurang Yakin", "value": 0.4 }
+  ],
+  "facts": {
+    "G01": {
+      "code": "G01",
+      "category": "budget",
+      "name": "Anggaran Ekonomis (< Rp 8 juta)",
+      "description": "Dana pembelian maksimal di bawah Rp 8.000.000."
+    },
+    "G02": {
+      "code": "G02",
+      "category": "budget",
+      "name": "Anggaran Menengah (Rp 8 - 15 juta)",
+      "description": "Dana pembelian berada pada rentang Rp 8.000.000 hingga Rp 15.000.000."
+    },
+    "G03": {
+      "code": "G03",
+      "category": "budget",
+      "name": "Anggaran Tinggi (Rp 15 - 25 juta)",
+      "description": "Dana pembelian berada pada rentang Rp 15.000.000 hingga Rp 25.000.000."
+    },
+    "G04": {
+      "code": "G04",
+      "category": "budget",
+      "name": "Anggaran Flagship (> Rp 25 juta)",
+      "description": "Dana pembelian lebih dari Rp 25.000.000 untuk perangkat kelas atas."
+    },
+    "G05": {
+      "code": "G05",
+      "category": "activity",
+      "name": "Office, Browsing, dan Kuliah Umum",
+      "description": "Mengetik dokumen, spreadsheet, presentasi, video conference, dan riset web."
+    },
+    "G06": {
+      "code": "G06",
+      "category": "activity",
+      "name": "Pemrograman Web, Mobile, atau Backend",
+      "description": "Menjalankan IDE, Docker/container, emulator ringan, kompilasi kode, dan database lokal."
+    },
+    "G07": {
+      "code": "G07",
+      "category": "activity",
+      "name": "Data Science, AI, atau Machine Learning",
+      "description": "Pengolahan dataset besar, pelatihan model ML/DL lokal, atau komputasi paralel GPU."
+    },
+    "G08": {
+      "code": "G08",
+      "category": "activity",
+      "name": "Desain Grafis 2D, UI/UX, atau Photo Editing",
+      "description": "Menggunakan Figma, Photoshop, Illustrator, atau Lightroom secara rutin."
+    },
+    "G09": {
+      "code": "G09",
+      "category": "activity",
+      "name": "Video Editing 4K, Rendering 3D, atau Animasi",
+      "description": "Menggunakan Premiere Pro, DaVinci Resolve, After Effects, atau Blender."
+    },
+    "G10": {
+      "code": "G10",
+      "category": "activity",
+      "name": "Gaming AAA atau Esports Kompetitif",
+      "description": "Bermain game modern dengan FPS tinggi dan kebutuhan GPU diskrit."
+    },
+    "G11": {
+      "code": "G11",
+      "category": "preference",
+      "name": "Mobilitas Tinggi (Ringan < 1.5 kg)",
+      "description": "Laptop sering dibawa ke kampus, kantor, atau perjalanan dinas."
+    },
+    "G12": {
+      "code": "G12",
+      "category": "preference",
+      "name": "Daya Tahan Baterai Lama (> 8 jam)",
+      "description": "Membutuhkan laptop yang mampu bekerja seharian tanpa sering mengisi daya."
+    },
+    "G13": {
+      "code": "G13",
+      "category": "preference",
+      "name": "Pemakaian Dominan di Meja (Bobot Tidak Masalah)",
+      "description": "Laptop lebih sering berfungsi sebagai desktop replacement."
+    },
+    "G14": {
+      "code": "G14",
+      "category": "preference",
+      "name": "Layar Akurat Warna (100% sRGB / OLED)",
+      "description": "Mengutamakan reproduksi warna akurat untuk visual atau kenyamanan mata."
+    },
+    "G15": {
+      "code": "G15",
+      "category": "preference",
+      "name": "Layar Refresh Rate Tinggi (>= 120Hz)",
+      "description": "Menginginkan pergerakan layar sangat mulus untuk gaming atau scrolling cepat."
+    },
+    "G16": {
+      "code": "G16",
+      "category": "preference",
+      "name": "Butuh Upgrade RAM / Storage di Masa Depan",
+      "description": "Menginginkan slot SO-DIMM atau SSD tambahan agar awet jangka panjang."
+    },
+    "G17": {
+      "code": "G17",
+      "category": "preference",
+      "name": "Preferensi Ekosistem macOS / Operasi Senyap",
+      "description": "Menginginkan integrasi perangkat Apple atau laptop tanpa suara kipas bising."
+    },
+    "G18": {
+      "code": "G18",
+      "category": "preference",
+      "name": "Butuh Port Lengkap Tanpa Dongle",
+      "description": "Membutuhkan port HDMI, USB-A, dan RJ-45/SD Card bawaan."
+    }
+  },
+  "intermediate_facts": {
+    "P01": {
+      "code": "P01",
+      "name": "Profil Komputasi Ringan & Efisien",
+      "description": "Beban kerja cukup ditangani prosesor efisien tanpa GPU diskrit kelas berat."
+    },
+    "P02": {
+      "code": "P02",
+      "name": "Profil Ultraportable (Tipis, Ringan & Hemat Daya)",
+      "description": "Memprioritaskan bobot ringan dan efisiensi baterai untuk mobilitas harian."
+    },
+    "P03": {
+      "code": "P03",
+      "name": "Profil Akselerasi GPU Diskrit",
+      "description": "Membutuhkan kartu grafis dedicated (VRAM >= 6GB) untuk rendering, AI, atau gaming."
+    },
+    "P04": {
+      "code": "P04",
+      "name": "Profil Layar Profesional & Akurasi Warna",
+      "description": "Membutuhkan panel IPS 100% sRGB atau OLED beresolusi tajam."
+    },
+    "P05": {
+      "code": "P05",
+      "name": "Profil Multitasking & Memori Besar (>= 16GB)",
+      "description": "Beban kerja menuntut RAM minimal 16GB dan prosesor multi-core responsif."
+    },
+    "P06": {
+      "code": "P06",
+      "name": "Profil Workstation / Komputasi Berat Berkelanjutan",
+      "description": "Membutuhkan sistem pendingin maksimal, GPU bertenaga tinggi, dan RAM besar."
+    }
+  },
+  "recommendations": {
+    "R01": {
+      "code": "R01",
+      "title": "Laptop Pelajar & Office Ekonomis",
+      "price_range": "Rp 5.000.000 - Rp 8.000.000",
+      "specs": {
+        "cpu": "Intel Core i3 Gen 12/13 atau AMD Ryzen 3/5 7000 Series",
+        "ram": "8GB - 16GB DDR4/DDR5",
+        "storage": "512GB NVMe SSD",
+        "gpu": "Integrated Graphics (Intel UHD / AMD Radeon)",
+        "display": "14\" - 15.6\" Full HD IPS Anti-Glare"
+      },
+      "examples": [
+        "Lenovo IdeaPad Slim 3",
+        "ASUS Vivobook Go 14",
+        "Acer Aspire Lite 14"
+      ],
+      "summary": "Pilihan paling rasional untuk tugas kuliah, administrasi perkantoran, dan browsing dengan biaya terjangkau."
+    },
+    "R02": {
+      "code": "R02",
+      "title": "Ultrabook Produktivitas & Bisnis Ringan",
+      "price_range": "Rp 10.000.000 - Rp 18.000.000",
+      "specs": {
+        "cpu": "Intel Core Ultra 5/7 atau AMD Ryzen 7 U/HS Series",
+        "ram": "16GB LPDDR5 / LPDDR5x",
+        "storage": "512GB - 1TB NVMe SSD Gen4",
+        "gpu": "Integrated Intel Arc / Radeon 780M",
+        "display": "13.3\" - 14\" OLED / IPS 100% sRGB (< 1.35 kg)"
+      },
+      "examples": [
+        "ASUS Zenbook 14 OLED",
+        "Lenovo Yoga Slim 7",
+        "HP Pavilion Aero 13"
+      ],
+      "summary": "Ideal untuk profesional, dosen, atau mahasiswa mobile yang membutuhkan laptop tipis, baterai awet, dan layar berkualitas."
+    },
+    "R03": {
+      "code": "R03",
+      "title": "Laptop Developer & Engineering All-Rounder",
+      "price_range": "Rp 11.000.000 - Rp 20.000.000",
+      "specs": {
+        "cpu": "Intel Core i5/i7 H-Series atau AMD Ryzen 7 HS Series",
+        "ram": "16GB - 32GB (Upgradeable SO-DIMM)",
+        "storage": "512GB - 1TB NVMe SSD (Dual Slot)",
+        "gpu": "Integrated atau Entry RTX 2050/3050",
+        "display": "14\" - 15.6\" FHD+ / WUXGA IPS Nyaman untuk Coding"
+      },
+      "examples": [
+        "Lenovo ThinkPad E14 / T14",
+        "ASUS Vivobook 14X / 16X",
+        "HP EliteBook 845 G10"
+      ],
+      "summary": "Dirancang untuk developer yang membutuhkan keyboard ergonomis, port lengkap, RAM besar yang bisa di-upgrade, dan performa kompilasi cepat."
+    },
+    "R04": {
+      "code": "R04",
+      "title": "MacBook Apple Silicon (Air / Pro M-Series)",
+      "price_range": "Rp 15.000.000 - Rp 28.000.000",
+      "specs": {
+        "cpu": "Apple M2 / M3 / M4 (8-12 Core)",
+        "ram": "16GB Unified Memory",
+        "storage": "256GB - 512GB Apple NVMe SSD",
+        "gpu": "8-10 Core Integrated Apple GPU",
+        "display": "13.6\" - 14.2\" Liquid Retina (P3 Wide Color)"
+      },
+      "examples": [
+        "MacBook Air 13 M3 (16GB)",
+        "MacBook Air 15 M3",
+        "MacBook Pro 14 M4"
+      ],
+      "summary": "Unggul dalam efisiensi baterai (>12 jam), keheningan tanpa suara kipas bising, kualitas layar tinggi, dan ekosistem macOS."
+    },
+    "R05": {
+      "code": "R05",
+      "title": "Laptop Kreator Konten & Desain Visual",
+      "price_range": "Rp 14.000.000 - Rp 24.000.000",
+      "specs": {
+        "cpu": "Intel Core i7/Ultra 7 atau AMD Ryzen 7/9 HS",
+        "ram": "16GB - 32GB DDR5",
+        "storage": "1TB NVMe SSD Gen4",
+        "gpu": "NVIDIA GeForce RTX 4050 / 4060 (Creator Studio Driver)",
+        "display": "14.5\" - 16\" OLED / IPS 100% DCI-P3 Factory Calibrated"
+      },
+      "examples": [
+        "ASUS Vivobook Pro 15 OLED",
+        "Lenovo IdeaPad Pro 5",
+        "Acer Swift X 14"
+      ],
+      "summary": "Kombinasi layar berakurasi warna tinggi dan GPU diskrit untuk editing foto, desain grafis, dan video editing."
+    },
+    "R06": {
+      "code": "R06",
+      "title": "Laptop Gaming & Esports Performa Tinggi",
+      "price_range": "Rp 13.000.000 - Rp 24.000.000",
+      "specs": {
+        "cpu": "Intel Core i5/i7 HX atau AMD Ryzen 7 HS",
+        "ram": "16GB - 32GB DDR5 (Dual Channel Upgradeable)",
+        "storage": "512GB - 1TB NVMe SSD",
+        "gpu": "NVIDIA GeForce RTX 4050 / 4060 (TGP >= 100W)",
+        "display": "15.6\" - 16\" IPS 144Hz - 165Hz"
+      },
+      "examples": [
+        "Lenovo LOQ 15 / Legion Slim 5",
+        "ASUS TUF Gaming A15 / F15",
+        "Acer Nitro V 15"
+      ],
+      "summary": "Menawarkan rasio performa grafis terbaik untuk game AAA, esports refresh rate tinggi, serta pendinginan optimal."
+    },
+    "R07": {
+      "code": "R07",
+      "title": "Mobile Workstation / AI & 3D Heavy Compute",
+      "price_range": "> Rp 25.000.000",
+      "specs": {
+        "cpu": "Intel Core i9 HX / Ultra 9 atau AMD Ryzen 9 / Apple M4 Pro-Max",
+        "ram": "32GB - 64GB DDR5 / Unified Memory",
+        "storage": "1TB - 2TB NVMe SSD Gen4",
+        "gpu": "NVIDIA RTX 4070 / 4080 (VRAM 8-12GB) atau RTX Ada",
+        "display": "16\" WQXGA / Mini-LED / OLED 120Hz-240Hz 100% DCI-P3"
+      },
+      "examples": [
+        "Lenovo Legion Pro 7i",
+        "ASUS ROG Zephyrus G16 / ProArt P16",
+        "MacBook Pro 16 M4 Pro"
+      ],
+      "summary": "Dikhususkan untuk rendering 3D kompleks, video 4K multi-layer, pelatihan model AI lokal, dan beban kerja profesional berat."
+    }
+  },
+  "rules": [
+    {
+      "id": "R-INT-01",
+      "stage": 1,
+      "operator": "AND",
+      "conditions": ["G05"],
+      "conclusion": "P01",
+      "mb": 0.90,
+      "md": 0.05,
+      "cf_expert": 0.85,
+      "explanation": "Kebutuhan office, browsing, dan kuliah umum cukup dipenuhi profil komputasi ringan yang hemat daya."
+    },
+    {
+      "id": "R-INT-02",
+      "stage": 1,
+      "operator": "AND",
+      "conditions": ["G11", "G12"],
+      "conclusion": "P02",
+      "mb": 0.95,
+      "md": 0.05,
+      "cf_expert": 0.90,
+      "explanation": "Kombinasi mobilitas tinggi dan baterai tahan lama mengarah kuat ke profil ultraportable."
+    },
+    {
+      "id": "R-INT-03",
+      "stage": 1,
+      "operator": "OR",
+      "conditions": ["G11", "G12"],
+      "conclusion": "P02",
+      "mb": 0.65,
+      "md": 0.05,
+      "cf_expert": 0.60,
+      "explanation": "Salah satu kebutuhan mobilitas atau baterai awet mengindikasikan perlunya perangkat portabel."
+    },
+    {
+      "id": "R-INT-04",
+      "stage": 1,
+      "operator": "OR",
+      "conditions": ["G07", "G09", "G10"],
+      "conclusion": "P03",
+      "mb": 0.92,
+      "md": 0.04,
+      "cf_expert": 0.88,
+      "explanation": "Aktivitas AI/ML, rendering 3D/video 4K, atau gaming AAA memerlukan akselerasi GPU diskrit."
+    },
+    {
+      "id": "R-INT-05",
+      "stage": 1,
+      "operator": "OR",
+      "conditions": ["G08", "G09", "G14"],
+      "conclusion": "P04",
+      "mb": 0.90,
+      "md": 0.05,
+      "cf_expert": 0.85,
+      "explanation": "Pekerjaan visual dan tuntutan akurasi warna memerlukan layar standar sRGB/OLED."
+    },
+    {
+      "id": "R-INT-06",
+      "stage": 1,
+      "operator": "OR",
+      "conditions": ["G06", "G07", "G09"],
+      "conclusion": "P05",
+      "mb": 0.90,
+      "md": 0.05,
+      "cf_expert": 0.85,
+      "explanation": "Pemrograman, olah data, dan editing menuntut kapasitas RAM >= 16GB serta CPU multi-core."
+    },
+    {
+      "id": "R-INT-07",
+      "stage": 1,
+      "operator": "AND",
+      "conditions": ["G09", "G13"],
+      "conclusion": "P06",
+      "mb": 0.92,
+      "md": 0.04,
+      "cf_expert": 0.88,
+      "explanation": "Rendering berat yang dipakai menetap di meja cocok untuk profil workstation berpendingin maksimal."
+    },
+    {
+      "id": "R-INT-08",
+      "stage": 1,
+      "operator": "AND",
+      "conditions": ["G07", "G13"],
+      "conclusion": "P06",
+      "mb": 0.88,
+      "md": 0.04,
+      "cf_expert": 0.84,
+      "explanation": "Pelatihan AI/ML lokal yang dominan di meja membutuhkan performa berkelanjutan kelas workstation."
+    },
+    {
+      "id": "R-REC-01",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G01", "P01"],
+      "conclusion": "R01",
+      "mb": 0.94,
+      "md": 0.04,
+      "cf_expert": 0.90,
+      "explanation": "Anggaran ekonomis (< Rp 8 jt) dengan profil komputasi ringan sangat tepat diarahkan ke Laptop Pelajar & Office Ekonomis."
+    },
+    {
+      "id": "R-REC-02",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G01", "G06"],
+      "conclusion": "R01",
+      "mb": 0.72,
+      "md": 0.07,
+      "cf_expert": 0.65,
+      "explanation": "Dengan budget < Rp 8 jt untuk pemrograman dasar, laptop ekonomis ber-RAM minimal 8-16GB menjadi solusi paling realistis."
+    },
+    {
+      "id": "R-REC-03",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G02", "P02"],
+      "conclusion": "R02",
+      "mb": 0.88,
+      "md": 0.04,
+      "cf_expert": 0.84,
+      "explanation": "Anggaran menengah (Rp 8-15 jt) disertai kebutuhan ultraportable cocok dengan Ultrabook Produktivitas."
+    },
+    {
+      "id": "R-REC-04",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G02", "P01", "P02"],
+      "conclusion": "R02",
+      "mb": 0.92,
+      "md": 0.04,
+      "cf_expert": 0.88,
+      "explanation": "Kombinasi budget menengah, komputasi ringan, dan mobilitas tinggi sangat pas untuk kelas Ultrabook."
+    },
+    {
+      "id": "R-REC-05",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G03", "P02", "P04"],
+      "conclusion": "R02",
+      "mb": 0.85,
+      "md": 0.05,
+      "cf_expert": 0.80,
+      "explanation": "Budget Rp 15-25 jt dengan kebutuhan ringan dan layar akurat mendukung Ultrabook OLED premium."
+    },
+    {
+      "id": "R-REC-06",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G06", "P05"],
+      "conclusion": "R03",
+      "mb": 0.84,
+      "md": 0.04,
+      "cf_expert": 0.80,
+      "explanation": "Pemrograman dan profil RAM besar mengarah kuat ke Laptop Developer & Engineering All-Rounder."
+    },
+    {
+      "id": "R-REC-07",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G02", "G06", "G16"],
+      "conclusion": "R03",
+      "mb": 0.92,
+      "md": 0.04,
+      "cf_expert": 0.88,
+      "explanation": "Budget menengah untuk coding dengan syarat RAM/SSD dapat di-upgrade sangat cocok untuk laptop developer kelas ThinkPad/Vivobook."
+    },
+    {
+      "id": "R-REC-08",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G03", "G06", "G18"],
+      "conclusion": "R03",
+      "mb": 0.90,
+      "md": 0.05,
+      "cf_expert": 0.85,
+      "explanation": "Kebutuhan coding dengan budget tinggi serta port lengkap tanpa dongle ideal dipenuhi lini Developer & Engineering."
+    },
+    {
+      "id": "R-REC-09",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G17", "P02"],
+      "conclusion": "R04",
+      "mb": 0.92,
+      "md": 0.04,
+      "cf_expert": 0.88,
+      "explanation": "Preferensi macOS/operasi senyap yang digabungkan dengan profil ultraportable sangat identik dengan MacBook Apple Silicon."
+    },
+    {
+      "id": "R-REC-10",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G03", "G17", "P05"],
+      "conclusion": "R04",
+      "mb": 0.94,
+      "md": 0.04,
+      "cf_expert": 0.90,
+      "explanation": "Anggaran Rp 15-25 jt dengan preferensi macOS dan multitasking tinggi tepat memilih MacBook Air/Pro 16GB."
+    },
+    {
+      "id": "R-REC-11",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G04", "G17", "P04"],
+      "conclusion": "R04",
+      "mb": 0.88,
+      "md": 0.05,
+      "cf_expert": 0.83,
+      "explanation": "Anggaran flagship dengan preferensi macOS dan layar akurat sangat cocok untuk MacBook Pro M-Series."
+    },
+    {
+      "id": "R-REC-12",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["P04", "P03"],
+      "conclusion": "R05",
+      "mb": 0.85,
+      "md": 0.05,
+      "cf_expert": 0.80,
+      "explanation": "Kebutuhan layar akurat warna yang dipadukan akselerasi GPU diskrit mengarah ke Laptop Kreator Konten."
+    },
+    {
+      "id": "R-REC-13",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G08", "P04"],
+      "conclusion": "R05",
+      "mb": 0.82,
+      "md": 0.06,
+      "cf_expert": 0.76,
+      "explanation": "Desain grafis 2D/UI-UX dengan profil layar profesional sangat terbantu oleh laptop kreator berpanel OLED/100% sRGB."
+    },
+    {
+      "id": "R-REC-14",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G03", "G09", "P04"],
+      "conclusion": "R05",
+      "mb": 0.93,
+      "md": 0.03,
+      "cf_expert": 0.90,
+      "explanation": "Anggaran Rp 15-25 jt untuk video editing 4K dengan layar akurat warna adalah target utama Laptop Kreator Konten."
+    },
+    {
+      "id": "R-REC-15",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G10", "P03"],
+      "conclusion": "R06",
+      "mb": 0.90,
+      "md": 0.04,
+      "cf_expert": 0.86,
+      "explanation": "Kebutuhan gaming AAA/esports dengan profil GPU diskrit mengarah langsung ke Laptop Gaming."
+    },
+    {
+      "id": "R-REC-16",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G10", "G15", "P03"],
+      "conclusion": "R06",
+      "mb": 0.96,
+      "md": 0.02,
+      "cf_expert": 0.94,
+      "explanation": "Gaming yang menuntut refresh rate >= 120Hz dan GPU diskrit wajib memilih Laptop Gaming & Esports."
+    },
+    {
+      "id": "R-REC-17",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G02", "G09", "G16"],
+      "conclusion": "R06",
+      "mb": 0.78,
+      "md": 0.06,
+      "cf_expert": 0.72,
+      "explanation": "Pada budget menengah (Rp 8-15 jt), laptop gaming entry RTX + upgrade RAM memberi performa rendering terbaik per rupiah."
+    },
+    {
+      "id": "R-REC-18",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G04", "P06"],
+      "conclusion": "R07",
+      "mb": 0.95,
+      "md": 0.03,
+      "cf_expert": 0.92,
+      "explanation": "Anggaran flagship (> Rp 25 jt) dengan beban komputasi berat berkelanjutan paling optimal ditangani Mobile Workstation."
+    },
+    {
+      "id": "R-REC-19",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G04", "P03", "P05"],
+      "conclusion": "R07",
+      "mb": 0.92,
+      "md": 0.04,
+      "cf_expert": 0.88,
+      "explanation": "Budget > Rp 25 jt yang membutuhkan GPU bertenaga tinggi dan RAM besar cocok untuk kelas Workstation/AI."
+    },
+    {
+      "id": "R-REC-20",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G03", "G07", "P03"],
+      "conclusion": "R06",
+      "mb": 0.80,
+      "md": 0.05,
+      "cf_expert": 0.75,
+      "explanation": "Untuk AI/ML lokal pada rentang Rp 15-25 jt, laptop gaming RTX 4060 memberikan VRAM dan CUDA core paling kompetitif."
+    },
+    {
+      "id": "R-REC-21",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G02", "P01"],
+      "conclusion": "R02",
+      "mb": 0.75,
+      "md": 0.05,
+      "cf_expert": 0.70,
+      "explanation": "Anggaran menengah (Rp 8-15 jt) dengan beban komputasi ringan memadai untuk Ultrabook produktivitas kelas menengah."
+    },
+    {
+      "id": "R-REC-22",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G01", "G08"],
+      "conclusion": "R01",
+      "mb": 0.68,
+      "md": 0.08,
+      "cf_expert": 0.60,
+      "explanation": "Dengan budget < Rp 8 jt untuk desain grafis 2D pemula, laptop ekonomis berlayar IPS adalah opsi paling realistis."
+    },
+    {
+      "id": "R-REC-23",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G03", "P01"],
+      "conclusion": "R02",
+      "mb": 0.82,
+      "md": 0.04,
+      "cf_expert": 0.78,
+      "explanation": "Anggaran tinggi dengan kebutuhan komputasi ringan sangat cocok untuk Ultrabook premium yang tipis dan tahan lama."
+    },
+    {
+      "id": "R-REC-24",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G04", "P01"],
+      "conclusion": "R02",
+      "mb": 0.80,
+      "md": 0.05,
+      "cf_expert": 0.75,
+      "explanation": "Anggaran flagship dengan kebutuhan komputasi ringan tepat diarahkan ke Ultrabook premium kelas atas."
+    },
+    {
+      "id": "R-PEN-01",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G01", "P03"],
+      "conclusion": "R07",
+      "mb": 0.0,
+      "md": 0.85,
+      "cf_expert": -0.85,
+      "explanation": "Anggaran di bawah Rp 8 juta tidak memungkinkan pengadaan Mobile Workstation (> Rp 25 juta)."
+    },
+    {
+      "id": "R-PEN-02",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G01", "G10"],
+      "conclusion": "R06",
+      "mb": 0.0,
+      "md": 0.75,
+      "cf_expert": -0.75,
+      "explanation": "Anggaran < Rp 8 juta sangat membatasi ketersediaan laptop gaming ber-GPU diskrit baru."
+    },
+    {
+      "id": "R-PEN-03",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G01", "G17"],
+      "conclusion": "R04",
+      "mb": 0.0,
+      "md": 0.85,
+      "cf_expert": -0.85,
+      "explanation": "MacBook Apple Silicon baru berada jauh di atas anggaran < Rp 8 juta."
+    },
+    {
+      "id": "R-PEN-04",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G02", "P06"],
+      "conclusion": "R07",
+      "mb": 0.0,
+      "md": 0.70,
+      "cf_expert": -0.70,
+      "explanation": "Anggaran menengah (Rp 8-15 jt) tidak mencukupi untuk kelas Mobile Workstation (> Rp 25 jt)."
+    },
+    {
+      "id": "R-PEN-05",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G11", "G10"],
+      "conclusion": "R06",
+      "mb": 0.0,
+      "md": 0.25,
+      "cf_expert": -0.25,
+      "explanation": "Laptop gaming umumnya berbobot > 2.1 kg sehingga mengurangi skor kecocokan bagi pengguna bermobilitas tinggi."
+    },
+    {
+      "id": "R-PEN-06",
+      "stage": 2,
+      "operator": "AND",
+      "conditions": ["G01", "P04"],
+      "conclusion": "R05",
+      "mb": 0.0,
+      "md": 0.60,
+      "cf_expert": -0.60,
+      "explanation": "Anggaran < Rp 8 juta belum mencukupi untuk laptop kreator konten ber-GPU diskrit dan layar kalibrasi pabrik."
+    }
+  ]
+}
