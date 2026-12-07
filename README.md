@@ -10,9 +10,9 @@
 - **Domain Sistem Pakar**: Rekomendasi Pemilihan Laptop sesuai Kebutuhan Aktivitas, Mobilitas, dan Anggaran
 - **Metode Inferensi**: Forward Chaining + Certainty Factor (CF)
 - **Identitas Pembuat**:
-  - **Nama**: `[Isi Nama Lengkap Anda]`
-  - **NIM**: `[Isi NIM Anda]`
-  - **Kelas / Mata Kuliah**: `[Isi Kelas / Sistem Pakar]`
+  - **Nama**: `[muhammad ihsan fawwazi]`
+  - **NIM**: `[241011403237]`
+  - **Kelas / Mata Kuliah**: `[05TPLP012 / kecerdasan buatan]`
 
 ### Ringkasan Fungsi
 **LaptopAdvisor** membantu calon pembeli atau mahasiswa menentukan kategori dan spesifikasi laptop paling sesuai secara objektif dan terjelaskan. Pengguna memilih fakta kondisi (anggaran, beban kerja utama, serta preferensi mobilitas/layar/upgrade) beserta tingkat keyakinannya. Mesin inferensi kemudian melakukan penalaran maju (*Forward Chaining*) dua tahap untuk membentuk profil kebutuhan teknis antara (`P01`–`P06`) sebelum menyimpulkan rekomendasi kategori laptop (`R01`–`R07`) berperingkat berdasarkan nilai *Certainty Factor* (CF), lengkap dengan *Explanation Facility*.
