@@ -339,6 +339,11 @@ body {
   display: none !important;
 }
 
+.form-panel,
+.results-column {
+  min-width: 0;
+}
+
 .results-column {
   display: flex;
   flex-direction: column;
